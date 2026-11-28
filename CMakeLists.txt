@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10) #version cmake
+project(Mini_DB_Engine CXX) # project name, CXX means only c++ files
+
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # complier flages for neovim, ignore if you use vscode
+
+set(CMAKE_CXX_STANDARD 17) # c++ version
+set(CMAKE_CXX_STANDARD_REQUIRED ON) # include the standard c++ libiray 
+
+# add dirictories where header files exsist here (for now no need to modify)
+include_directories(
+    disk_io/includes
+    execution/includes
+    parsing/includes
+    ui/includes
+    shared
+)
+
+# add code files with relative path to project root``
+add_executable(app
+    main.cpp
+    execution/executor.cpp
+    disk_io/disk_io.cpp
+    parsing/parser.cpp
+    ui/ui.cpp
+)
