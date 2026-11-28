@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/app.dir/link.d CMakeFiles/app.dir/main.cpp.o CMakeFiles/app.dir/execution/executor.cpp.o CMakeFiles/app.dir/disk_io/disk_io.cpp.o CMakeFiles/app.dir/parsing/parser.cpp.o CMakeFiles/app.dir/ui/ui.cpp.o -o app

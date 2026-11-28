@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/yousab/workspace/Mini-DB-Engine/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

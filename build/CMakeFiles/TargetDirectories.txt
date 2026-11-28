@@ -1,0 +1,3 @@
+/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles/app.dir
+/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles/edit_cache.dir
+/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles/rebuild_cache.dir

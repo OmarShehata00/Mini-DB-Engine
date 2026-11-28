@@ -1,0 +1,32 @@
+[
+{
+  "directory": "/home/yousab/workspace/Mini-DB-Engine/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared -std=gnu++17 -o CMakeFiles/app.dir/main.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/main.cpp",
+  "file": "/home/yousab/workspace/Mini-DB-Engine/main.cpp",
+  "output": "CMakeFiles/app.dir/main.cpp.o"
+},
+{
+  "directory": "/home/yousab/workspace/Mini-DB-Engine/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared -std=gnu++17 -o CMakeFiles/app.dir/execution/executor.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp",
+  "file": "/home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp",
+  "output": "CMakeFiles/app.dir/execution/executor.cpp.o"
+},
+{
+  "directory": "/home/yousab/workspace/Mini-DB-Engine/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared -std=gnu++17 -o CMakeFiles/app.dir/disk_io/disk_io.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp",
+  "file": "/home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp",
+  "output": "CMakeFiles/app.dir/disk_io/disk_io.cpp.o"
+},
+{
+  "directory": "/home/yousab/workspace/Mini-DB-Engine/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared -std=gnu++17 -o CMakeFiles/app.dir/parsing/parser.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp",
+  "file": "/home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp",
+  "output": "CMakeFiles/app.dir/parsing/parser.cpp.o"
+},
+{
+  "directory": "/home/yousab/workspace/Mini-DB-Engine/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared -std=gnu++17 -o CMakeFiles/app.dir/ui/ui.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp",
+  "file": "/home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp",
+  "output": "CMakeFiles/app.dir/ui/ui.cpp.o"
+}
+]
