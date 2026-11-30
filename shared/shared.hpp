@@ -57,9 +57,6 @@ struct Table {
   std::vector<TableRow> rows;
 };
 
-// Query results reuse Table directly, avoiding a wrapper indirection.
-using ResultTable = Table;
-
 // Comparison operators allowed in a WHERE clause.
 enum class CompareOp { EQ, NE, LT, LE, GT, GE };
 
@@ -139,15 +136,15 @@ class Executor {
 public:
   // Dispatches on query.type. Loads the table via `disk`, applies the query,
   // and saves it back for INSERT, UPDATE, and DELETE. Non-SELECT queries
-  // return an empty ResultTable. Coerces INT literals into FLOAT columns
+  // return an empty Table. Coerces INT literals into FLOAT columns
   // where needed.
-  ResultTable executeQuery(const Query &query, DiskManager &disk);
+  Table executeQuery(const Query &query, DiskManager &disk);
 
 private:
   // Returns the rows matching `condition`, keeping only `columns`
   // (all columns when the list is empty).
-  ResultTable select(const Table &table, const Condition &condition,
-                     const std::vector<std::string> &columns);
+  Table select(const Table &table, const Condition &condition,
+               const std::vector<std::string> &columns);
   // Appends one row built from positional `values`.
   void insert(Table &table, const std::vector<TableCell> &values);
   // Applies `assignments` to every row matching `condition`.
@@ -164,7 +161,7 @@ public:
   std::string getQueryString();
 
   // Prints a table with a header row. Uses cellToString for values.
-  void displayTable(const ResultTable &result);
+  void displayTable(const Table &result);
 };
 
 #endif
