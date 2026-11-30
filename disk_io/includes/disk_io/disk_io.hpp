@@ -96,4 +96,27 @@ private:
   std::string filePath;
 };
 
+//=====================================================
+// shared endpoints in shared.hpp
+//=====================================================
+
+// class DiskManager {
+// public:
+//   // `dataDir` is the folder that holds one file per table.
+//   explicit DiskManager(const std::string &dataDir = "data");
+//
+//   // Reports whether a table file exists, so callers can check before
+//   loading. bool tableExists(const std::string &tableName) const;
+//
+//   // Creates an empty table file with the given name and schema.
+//   void createTable(const std::string &tableName,
+//                    const std::vector<Column> &schema);
+//
+//   // Reads a whole table from disk into memory.
+//   Table loadTable(const std::string &tableName) const;
+//
+//   // Writes a whole table back to disk, replacing the previous contents.
+//   void saveTable(const Table &table) const;
+// };
+
 #endif
