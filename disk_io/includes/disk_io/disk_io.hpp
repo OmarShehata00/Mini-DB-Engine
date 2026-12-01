@@ -21,12 +21,15 @@ const int PAGE_SIZE = 8192;
 // - Slots grow forward from the header; records grow backward from the
 //   end of the page, so free space is always one contiguous gap.
 class Page {
+  int recordSIze = 0;
+  int numRecord = 0;
+  std::vector<char> bytes;
+
 public:
   // Creates an empty page: zero slots, record area starting at PAGE_SIZE.
   Page();
 
   // Raw contents, exactly as written to and read from disk.
-  std::vector<char> bytes;
 
   // Number of records currently stored in this page.
   int recordCount() const;
@@ -94,6 +97,7 @@ private:
   // The file is always opened with std::ios::binary so that bytes are
   // never translated (text mode would corrupt pages on Windows).
   std::string filePath;
+  int numPages;
 };
 
 //=====================================================
