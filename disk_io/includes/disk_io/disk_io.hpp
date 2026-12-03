@@ -29,7 +29,12 @@ public:
   // Creates an empty page: zero slots, record area starting at PAGE_SIZE.
   Page();
 
-  // Raw contents, exactly as written to and read from disk.
+  // Read-only view of the page's raw bytes, used when writing to disk.
+  const std::vector<char> &rawBytes() const;
+
+  // Builds a page from exactly PAGE_SIZE bytes read from disk.
+  // Throws std::runtime_error if the byte count is wrong.
+  static Page fromRawBytes(const std::vector<char> &rawBytes);
 
   // Number of records currently stored in this page.
   int recordCount() const;

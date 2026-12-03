@@ -99,6 +99,32 @@ std::string consumeString(const std::vector<char> &inputBuffer,
   return text;
 }
 
+// Appends an 8-byte double to the end of a growing byte buffer.
+void appendDouble(std::vector<char> &outputBuffer, double value) {
+  // View the double's memory as individual bytes so they can be copied
+  // as a range into the buffer.
+  const char *valueBytes = reinterpret_cast<const char *>(&value);
+  // Insert those 8 bytes at the end; the vector grows automatically.
+  outputBuffer.insert(outputBuffer.end(), valueBytes,
+                      valueBytes + sizeof(double));
+}
+
+// Reads an 8-byte double from `inputBuffer` at `readOffset`, then moves
+// `readOffset` forward by 8 so the next read continues where this one ended.
+double consumeDouble(const std::vector<char> &inputBuffer, size_t &readOffset) {
+  // Bounds check: reject reads that would run past the end of the buffer,
+  // which happens when the stored record is truncated or corrupt.
+  if (readOffset + sizeof(double) > inputBuffer.size()) {
+    throw std::runtime_error("Corrupt row data while reading float.");
+  }
+  double value = 0.0;
+  // Copy the 8 bytes at the current position into `value`.
+  std::memcpy(&value, inputBuffer.data() + readOffset, sizeof(double));
+  // Advance the cursor past the bytes just read.
+  readOffset += sizeof(double);
+  return value;
+}
+
 } // namespace
 
 // =============================================
@@ -112,6 +138,24 @@ Page::Page() : bytes(PAGE_SIZE, 0) {
   // Header field 2 (bytes 4-7): recordAreaStart begins at the very end of the
   // page, since records are stored backward from the end.
   writeInt(bytes, static_cast<int>(sizeof(int)), PAGE_SIZE);
+}
+
+// Returns a read-only reference to the page's underlying bytes.
+// A reference avoids copying 8 KiB every time a page is written.
+const std::vector<char> &Page::rawBytes() const { return bytes; }
+
+// Creates a page whose contents are exactly the given bytes.
+Page Page::fromRawBytes(const std::vector<char> &rawBytes) {
+  // A page is always exactly PAGE_SIZE bytes. Any other size means the
+  // data was truncated or corrupt, so reject it.
+  if (static_cast<int>(rawBytes.size()) != PAGE_SIZE) {
+    throw std::runtime_error("Raw page data has the wrong size.");
+  }
+  // Start from an empty page, then replace its bytes with the loaded ones.
+  // The header and slots inside the bytes describe the records.
+  Page loadedPage;
+  loadedPage.bytes = rawBytes;
+  return loadedPage;
 }
 
 // Returns how many records are stored in this page.
@@ -211,6 +255,81 @@ std::vector<char> Page::readRecord(int slotIndex) const {
                 static_cast<size_t>(recordLength));
   }
   return record;
+}
+
+// =============================================
+// Row serialization (TableRow <-> raw record bytes)
+// =============================================
+
+// Converts one row into the raw bytes stored inside a page record.
+// Each cell is written in order, using the type tag carried by the cell.
+std::vector<char> serializeRow(const TableRow &row) {
+  // Buffer that collects the encoded bytes of every cell in the row.
+  std::vector<char> encodedRow;
+
+  for (const TableCell &cell : row.cells) {
+    switch (cell.type) {
+    case DataType::INT:
+      // INT cells take exactly 4 bytes.
+      appendInt(encodedRow, cell.intValue);
+      break;
+    case DataType::FLOAT:
+      // FLOAT cells take exactly 8 bytes.
+      appendDouble(encodedRow, cell.floatValue);
+      break;
+    case DataType::TEXT:
+      // TEXT cells are stored as [4-byte length][characters].
+      appendString(encodedRow, cell.textValue);
+      break;
+    }
+  }
+
+  return encodedRow;
+}
+
+// Rebuilds a row from the raw bytes of a page record.
+// The schema (`columns`) tells the function which type to read for each cell,
+// because the type is not stored in the record itself.
+TableRow deserializeRow(const std::vector<char> &record,
+                        const std::vector<Column> &columns) {
+  TableRow decodedRow;
+  // One cell is produced per column, so reserve that space up front.
+  decodedRow.cells.reserve(columns.size());
+
+  // Cursor tracking the next unread byte of the record; each consume call
+  // advances it.
+  size_t readOffset = 0;
+
+  for (const Column &column : columns) {
+    switch (column.type) {
+    case DataType::INT: {
+      int intValue = consumeInt(record, readOffset);
+      // The int constructor tags the cell as INT.
+      decodedRow.cells.push_back(TableCell(intValue));
+      break;
+    }
+    case DataType::FLOAT: {
+      double floatValue = consumeDouble(record, readOffset);
+      // The double constructor tags the cell as FLOAT.
+      decodedRow.cells.push_back(TableCell(floatValue));
+      break;
+    }
+    case DataType::TEXT: {
+      std::string textValue = consumeString(record, readOffset);
+      // The string constructor tags the cell as TEXT.
+      decodedRow.cells.push_back(TableCell(textValue));
+      break;
+    }
+    }
+  }
+
+  // If bytes remain after every column was read, the record does not match
+  // the schema, so treat it as corrupt rather than returning a wrong row.
+  if (readOffset != record.size()) {
+    throw std::runtime_error("Row data does not match the table schema.");
+  }
+
+  return decodedRow;
 }
 
 // =============================================
