@@ -162,6 +162,13 @@ public:
 
   // Prints a table with a header row. Uses cellToString for values.
   void displayTable(const Table &result);
+
+  // Prints the error in case the is a error.
+  void DisplayError(const std::string& message);
+
+  // Prints a message after a successfull operation.
+  void DisplaySuccessMessage(const std::string& message);
+
 };
 
 #endif
