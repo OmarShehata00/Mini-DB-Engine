@@ -75,7 +75,7 @@ std::string UIManager::getQueryString()
 }
 
 // diplays an error coming from another layer.
-void UIManager::displayError(const std::string& message)
+void UIManager::DisplayError(const std::string& message)
 {
 	std::cout << "Error: " << message << std::endl;
 }
