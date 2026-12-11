@@ -115,6 +115,10 @@ public:
 
   // Writes a whole table back to disk, replacing the previous contents.
   void saveTable(const Table &table) const;
+
+private:
+  // Full path of the single database file, e.g. "data/database.db".
+  std::string databaseFilePath;
 };
 
 // ---------------- Parser team ----------------
@@ -164,11 +168,10 @@ public:
   void displayTable(const Table &result);
 
   // Prints the error in case the is a error.
-  void DisplayError(const std::string& message);
+  void DisplayError(const std::string &message);
 
   // Prints a message after a successfull operation.
-  void DisplaySuccessMessage(const std::string& message);
-
+  void DisplaySuccessMessage(const std::string &message);
 };
 
 #endif
