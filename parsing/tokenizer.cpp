@@ -141,6 +141,32 @@ static bool isNumberWord(const std::string &word, bool &hasDecimalPoint) {
   return digitsAfterPoint > 0 && index == word.size();
 }
 
+// Returns a copy of the query in which a ';' at the very end is separated
+// from the word before it by a space. Users usually type "... = 5;" with the
+// semicolon attached, and word-by-word splitting would otherwise treat
+// "5;" as a single word.
+static std::string separateTrailingSemicolon(const std::string &sql) {
+  std::string spacedSql = sql;
+
+  // Walk backwards over trailing whitespace. After the loop,
+  // lastCharacterEnd is the position just after the last visible character.
+  size_t lastCharacterEnd = spacedSql.size();
+  while (lastCharacterEnd > 0 && (spacedSql[lastCharacterEnd - 1] == ' ' ||
+                                  spacedSql[lastCharacterEnd - 1] == '\t' ||
+                                  spacedSql[lastCharacterEnd - 1] == '\n' ||
+                                  spacedSql[lastCharacterEnd - 1] == '\r')) {
+    lastCharacterEnd--;
+  }
+
+  // If the last visible character is ';', insert a space right before it.
+  // An extra space is harmless because whitespace is skipped anyway.
+  if (lastCharacterEnd > 0 && spacedSql[lastCharacterEnd - 1] == ';') {
+    spacedSql.insert(lastCharacterEnd - 1, " ");
+  }
+
+  return spacedSql;
+}
+
 // =============================================
 // Public endpoint declared in parser.hpp
 // =============================================
@@ -151,7 +177,8 @@ static bool isNumberWord(const std::string &word, bool &hasDecimalPoint) {
 // parser's job.
 void tokenizeSql(const std::string &sql, TokenList &tokens) {
   // The stream hands out one whitespace-separated word per read.
-  std::istringstream wordReader(sql);
+  // The stream hands out one whitespace-separated word per read.
+  std::istringstream wordReader(separateTrailingSemicolon(sql));
   std::string word;
 
   while (wordReader >> word) {
