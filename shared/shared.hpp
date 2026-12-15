@@ -28,6 +28,9 @@ struct TableCell {
   TableCell(double v) : type(DataType::FLOAT), floatValue(v) {}
 };
 
+class Utils
+{
+
 // Converts a cell to display/storage text. Implemented once in shared.cpp
 // so the UI and disk layers format values identically.
 std::string cellToString(const TableCell &cell);
@@ -38,6 +41,7 @@ std::string cellToString(const TableCell &cell);
 // (via cellToString), so the result is always defined.
 int compareCells(const TableCell &a, const TableCell &b);
 
+}
 // Schema entry describing one column.
 struct Column {
   std::string name;
