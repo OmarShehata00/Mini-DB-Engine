@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/yousab/workspace/Mini-DB-Engine
+CMAKE_SOURCE_DIR = /home/yousab/workspace/QuarkDB
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/yousab/workspace/Mini-DB-Engine/build
+CMAKE_BINARY_DIR = /home/yousab/workspace/QuarkDB/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -87,9 +87,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles /home/yousab/workspace/Mini-DB-Engine/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/yousab/workspace/QuarkDB/build/CMakeFiles /home/yousab/workspace/QuarkDB/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/yousab/workspace/QuarkDB/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -129,29 +129,77 @@ app/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/build
 .PHONY : app/fast
 
-disk_io/disk_io.o: disk_io/disk_io.cpp.o
-.PHONY : disk_io/disk_io.o
+disk_io/Page.o: disk_io/Page.cpp.o
+.PHONY : disk_io/Page.o
 
 # target to build an object file
-disk_io/disk_io.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_io.cpp.o
-.PHONY : disk_io/disk_io.cpp.o
+disk_io/Page.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/Page.cpp.o
+.PHONY : disk_io/Page.cpp.o
 
-disk_io/disk_io.i: disk_io/disk_io.cpp.i
-.PHONY : disk_io/disk_io.i
+disk_io/Page.i: disk_io/Page.cpp.i
+.PHONY : disk_io/Page.i
 
 # target to preprocess a source file
-disk_io/disk_io.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_io.cpp.i
-.PHONY : disk_io/disk_io.cpp.i
+disk_io/Page.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/Page.cpp.i
+.PHONY : disk_io/Page.cpp.i
 
-disk_io/disk_io.s: disk_io/disk_io.cpp.s
-.PHONY : disk_io/disk_io.s
+disk_io/Page.s: disk_io/Page.cpp.s
+.PHONY : disk_io/Page.s
 
 # target to generate assembly for a file
-disk_io/disk_io.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_io.cpp.s
-.PHONY : disk_io/disk_io.cpp.s
+disk_io/Page.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/Page.cpp.s
+.PHONY : disk_io/Page.cpp.s
+
+disk_io/disk_manager.o: disk_io/disk_manager.cpp.o
+.PHONY : disk_io/disk_manager.o
+
+# target to build an object file
+disk_io/disk_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_manager.cpp.o
+.PHONY : disk_io/disk_manager.cpp.o
+
+disk_io/disk_manager.i: disk_io/disk_manager.cpp.i
+.PHONY : disk_io/disk_manager.i
+
+# target to preprocess a source file
+disk_io/disk_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_manager.cpp.i
+.PHONY : disk_io/disk_manager.cpp.i
+
+disk_io/disk_manager.s: disk_io/disk_manager.cpp.s
+.PHONY : disk_io/disk_manager.s
+
+# target to generate assembly for a file
+disk_io/disk_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/disk_manager.cpp.s
+.PHONY : disk_io/disk_manager.cpp.s
+
+disk_io/file_manager.o: disk_io/file_manager.cpp.o
+.PHONY : disk_io/file_manager.o
+
+# target to build an object file
+disk_io/file_manager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/file_manager.cpp.o
+.PHONY : disk_io/file_manager.cpp.o
+
+disk_io/file_manager.i: disk_io/file_manager.cpp.i
+.PHONY : disk_io/file_manager.i
+
+# target to preprocess a source file
+disk_io/file_manager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/file_manager.cpp.i
+.PHONY : disk_io/file_manager.cpp.i
+
+disk_io/file_manager.s: disk_io/file_manager.cpp.s
+.PHONY : disk_io/file_manager.s
+
+# target to generate assembly for a file
+disk_io/file_manager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/disk_io/file_manager.cpp.s
+.PHONY : disk_io/file_manager.cpp.s
 
 execution/executor.o: execution/executor.cpp.o
 .PHONY : execution/executor.o
@@ -225,6 +273,30 @@ parsing/parser.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/parsing/parser.cpp.s
 .PHONY : parsing/parser.cpp.s
 
+parsing/tokenizer.o: parsing/tokenizer.cpp.o
+.PHONY : parsing/tokenizer.o
+
+# target to build an object file
+parsing/tokenizer.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/parsing/tokenizer.cpp.o
+.PHONY : parsing/tokenizer.cpp.o
+
+parsing/tokenizer.i: parsing/tokenizer.cpp.i
+.PHONY : parsing/tokenizer.i
+
+# target to preprocess a source file
+parsing/tokenizer.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/parsing/tokenizer.cpp.i
+.PHONY : parsing/tokenizer.cpp.i
+
+parsing/tokenizer.s: parsing/tokenizer.cpp.s
+.PHONY : parsing/tokenizer.s
+
+# target to generate assembly for a file
+parsing/tokenizer.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/app.dir/build.make CMakeFiles/app.dir/parsing/tokenizer.cpp.s
+.PHONY : parsing/tokenizer.cpp.s
+
 ui/ui.o: ui/ui.cpp.o
 .PHONY : ui/ui.o
 
@@ -258,9 +330,15 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... app"
-	@echo "... disk_io/disk_io.o"
-	@echo "... disk_io/disk_io.i"
-	@echo "... disk_io/disk_io.s"
+	@echo "... disk_io/Page.o"
+	@echo "... disk_io/Page.i"
+	@echo "... disk_io/Page.s"
+	@echo "... disk_io/disk_manager.o"
+	@echo "... disk_io/disk_manager.i"
+	@echo "... disk_io/disk_manager.s"
+	@echo "... disk_io/file_manager.o"
+	@echo "... disk_io/file_manager.i"
+	@echo "... disk_io/file_manager.s"
 	@echo "... execution/executor.o"
 	@echo "... execution/executor.i"
 	@echo "... execution/executor.s"
@@ -270,6 +348,9 @@ help:
 	@echo "... parsing/parser.o"
 	@echo "... parsing/parser.i"
 	@echo "... parsing/parser.s"
+	@echo "... parsing/tokenizer.o"
+	@echo "... parsing/tokenizer.i"
+	@echo "... parsing/tokenizer.s"
 	@echo "... ui/ui.o"
 	@echo "... ui/ui.i"
 	@echo "... ui/ui.s"

@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/yousab/workspace/Mini-DB-Engine/disk_io/includes -I/home/yousab/workspace/Mini-DB-Engine/execution/includes -I/home/yousab/workspace/Mini-DB-Engine/parsing/includes -I/home/yousab/workspace/Mini-DB-Engine/ui/includes -I/home/yousab/workspace/Mini-DB-Engine/shared
+CXX_INCLUDES = -I/home/yousab/workspace/QuarkDB/disk_io/includes -I/home/yousab/workspace/QuarkDB/execution/includes -I/home/yousab/workspace/QuarkDB/parsing/includes -I/home/yousab/workspace/QuarkDB/ui/includes -I/home/yousab/workspace/QuarkDB/shared
 
 CXX_FLAGS = -std=gnu++17
 

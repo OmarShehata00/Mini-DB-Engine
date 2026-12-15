@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.10) #version cmake
-project(Mini_DB_Engine CXX) # project name, CXX means only c++ files
+project(QuarkDB CXX) # project name, CXX means only c++ files
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # complier flages for neovim, ignore if you use vscode
 
@@ -18,8 +18,11 @@ include_directories(
 # add code files with relative path to project root``
 add_executable(app
     main.cpp
+    disk_io/disk_manager.cpp
+    disk_io/Page.cpp
+    disk_io/file_manager.cpp
     execution/executor.cpp
-    disk_io/disk_io.cpp
     parsing/parser.cpp
+    parsing/tokenizer.cpp
     ui/ui.cpp
 )

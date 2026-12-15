@@ -30,7 +30,7 @@ static void printSeparator(const std::vector<size_t> &widths) {
 }
 
 // turn any value into string to display it without problems;
-static std::string UicellToString(const TableCell &cell) {
+std::string cellToString(const TableCell &cell) {
 
   switch (cell.type) {
 
@@ -46,108 +46,109 @@ static std::string UicellToString(const TableCell &cell) {
   default:
     return "";
   }
-}
 
-// ========================= main ui logic =========================
+  // ========================= main ui logic =========================
 
-// getting sql input from user.
-std::string UIManager::getQueryString() {
-  std::string query;
+  // getting sql input from user.
+  std::string UIManager::getQueryString() {
+    std::string query;
 
-  std::cout << "Enter SQL Query: ";
-  std::getline(std::cin, query);
-
-  // it will keep asking the user to enter a valid input.
-  while (!validateQuery(query)) {
-    std::cout << "Query cannot be empty. Try again: ";
+    std::cout << "Enter SQL Query: ";
     std::getline(std::cin, query);
-  }
 
-  return query;
-}
-
-// diplays an error coming from another layer.
-void UIManager::DisplayError(const std::string &message) {
-  std::cout << "Error: " << message << std::endl;
-}
-
-// shows that the operation was done successfully.
-void UIManager::DisplaySuccessMessage(const std::string &message) {
-  std::cout << message << std::endl;
-}
-
-// displaying data came to ui in the case of SELECT query.
-void UIManager::displayTable(const Table &result) {
-
-  // Check if there are columns to display
-  if (result.columns.empty()) {
-    std::cout << "No table data to display.\n";
-    return;
-  }
-
-  // Store the width of each column
-  std::vector<size_t> widths;
-
-  // Initialize widths using column names
-  for (const Column &column : result.columns) {
-    widths.push_back(column.name.length());
-  }
-
-  // Calculate the required width for each column
-  for (const TableRow &row : result.rows) {
-
-    for (size_t i = 0; i < result.columns.size() && i < row.cells.size(); i++) {
-
-      std::string value = UicellToString(row.cells[i]);
-
-      if (value.length() > widths[i]) {
-        widths[i] = value.length();
-      }
+    // it will keep asking the user to enter a valid input.
+    while (!validateQuery(query)) {
+      std::cout << "Query cannot be empty. Try again: ";
+      std::getline(std::cin, query);
     }
+
+    return query;
   }
 
-  // Print the top border
-  printSeparator(widths);
-
-  // Print column names
-  std::cout << "|";
-
-  for (size_t i = 0; i < result.columns.size(); i++) {
-    // start printing from the left and leave the free space at the right.
-    std::cout << " " << std::left << std::setw(widths[i])
-              << result.columns[i].name << " |";
+  // diplays an error coming from another layer.
+  void UIManager::DisplayError(const std::string &message) {
+    std::cout << "Error: " << message << std::endl;
   }
 
-  std::cout << "\n";
+  // shows that the operation was done successfully.
+  void UIManager::DisplaySuccessMessage(const std::string &message) {
+    std::cout << message << std::endl;
+  }
 
-  // Print separator between header and rows
-  printSeparator(widths);
+  // displaying data came to ui in the case of SELECT query.
+  void UIManager::displayTable(const Table &result) {
 
-  // Check if there are records
-  if (result.rows.empty()) {
-    std::cout << "No records found.\n";
-  } else {
+    // Check if there are columns to display
+    if (result.columns.empty()) {
+      std::cout << "No table data to display.\n";
+      return;
+    }
 
-    // Print table rows
+    // Store the width of each column
+    std::vector<size_t> widths;
+
+    // Initialize widths using column names
+    for (const Column &column : result.columns) {
+      widths.push_back(column.name.length());
+    }
+
+    // Calculate the required width for each column
     for (const TableRow &row : result.rows) {
 
-      std::cout << "|";
+      for (size_t i = 0; i < result.columns.size() && i < row.cells.size();
+           i++) {
 
-      for (size_t i = 0; i < result.columns.size(); i++) {
+        std::string value = UicellToString(row.cells[i]);
 
-        std::string value = "";
+        if (value.length() > widths[i]) {
+          widths[i] = value.length();
+        }
+      }
+    }
 
-        if (i < row.cells.size()) {
-          value = UicellToString(row.cells[i]);
+    // Print the top border
+    printSeparator(widths);
+
+    // Print column names
+    std::cout << "|";
+
+    for (size_t i = 0; i < result.columns.size(); i++) {
+      // start printing from the left and leave the free space at the right.
+      std::cout << " " << std::left << std::setw(widths[i])
+                << result.columns[i].name << " |";
+    }
+
+    std::cout << "\n";
+
+    // Print separator between header and rows
+    printSeparator(widths);
+
+    // Check if there are records
+    if (result.rows.empty()) {
+      std::cout << "No records found.\n";
+    } else {
+
+      // Print table rows
+      for (const TableRow &row : result.rows) {
+
+        std::cout << "|";
+
+        for (size_t i = 0; i < result.columns.size(); i++) {
+
+          std::string value = "";
+
+          if (i < row.cells.size()) {
+            value = UicellToString(row.cells[i]);
+          }
+
+          std::cout << " " << std::left << std::setw(widths[i]) << value
+                    << " |";
         }
 
-        std::cout << " " << std::left << std::setw(widths[i]) << value << " |";
+        std::cout << "\n";
       }
-
-      std::cout << "\n";
     }
-  }
 
-  // Print the bottom border
-  printSeparator(widths);
-}
+    // Print the bottom border
+    printSeparator(widths);
+  }

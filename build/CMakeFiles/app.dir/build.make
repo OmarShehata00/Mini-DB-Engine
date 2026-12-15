@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/yousab/workspace/Mini-DB-Engine
+CMAKE_SOURCE_DIR = /home/yousab/workspace/QuarkDB
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/yousab/workspace/Mini-DB-Engine/build
+CMAKE_BINARY_DIR = /home/yousab/workspace/QuarkDB/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/app.dir/depend.make
@@ -73,95 +73,143 @@ CMakeFiles/app.dir/codegen:
 .PHONY : CMakeFiles/app.dir/codegen
 
 CMakeFiles/app.dir/main.cpp.o: CMakeFiles/app.dir/flags.make
-CMakeFiles/app.dir/main.cpp.o: /home/yousab/workspace/Mini-DB-Engine/main.cpp
+CMakeFiles/app.dir/main.cpp.o: /home/yousab/workspace/QuarkDB/main.cpp
 CMakeFiles/app.dir/main.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/app.dir/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/main.cpp.o -MF CMakeFiles/app.dir/main.cpp.o.d -o CMakeFiles/app.dir/main.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/app.dir/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/main.cpp.o -MF CMakeFiles/app.dir/main.cpp.o.d -o CMakeFiles/app.dir/main.cpp.o -c /home/yousab/workspace/QuarkDB/main.cpp
 
 CMakeFiles/app.dir/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/Mini-DB-Engine/main.cpp > CMakeFiles/app.dir/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/main.cpp > CMakeFiles/app.dir/main.cpp.i
 
 CMakeFiles/app.dir/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/Mini-DB-Engine/main.cpp -o CMakeFiles/app.dir/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/main.cpp -o CMakeFiles/app.dir/main.cpp.s
+
+CMakeFiles/app.dir/disk_io/disk_manager.cpp.o: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/disk_io/disk_manager.cpp.o: /home/yousab/workspace/QuarkDB/disk_io/disk_manager.cpp
+CMakeFiles/app.dir/disk_io/disk_manager.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/app.dir/disk_io/disk_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/disk_io/disk_manager.cpp.o -MF CMakeFiles/app.dir/disk_io/disk_manager.cpp.o.d -o CMakeFiles/app.dir/disk_io/disk_manager.cpp.o -c /home/yousab/workspace/QuarkDB/disk_io/disk_manager.cpp
+
+CMakeFiles/app.dir/disk_io/disk_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/disk_io/disk_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/disk_io/disk_manager.cpp > CMakeFiles/app.dir/disk_io/disk_manager.cpp.i
+
+CMakeFiles/app.dir/disk_io/disk_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/disk_io/disk_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/disk_io/disk_manager.cpp -o CMakeFiles/app.dir/disk_io/disk_manager.cpp.s
+
+CMakeFiles/app.dir/disk_io/Page.cpp.o: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/disk_io/Page.cpp.o: /home/yousab/workspace/QuarkDB/disk_io/Page.cpp
+CMakeFiles/app.dir/disk_io/Page.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/app.dir/disk_io/Page.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/disk_io/Page.cpp.o -MF CMakeFiles/app.dir/disk_io/Page.cpp.o.d -o CMakeFiles/app.dir/disk_io/Page.cpp.o -c /home/yousab/workspace/QuarkDB/disk_io/Page.cpp
+
+CMakeFiles/app.dir/disk_io/Page.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/disk_io/Page.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/disk_io/Page.cpp > CMakeFiles/app.dir/disk_io/Page.cpp.i
+
+CMakeFiles/app.dir/disk_io/Page.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/disk_io/Page.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/disk_io/Page.cpp -o CMakeFiles/app.dir/disk_io/Page.cpp.s
+
+CMakeFiles/app.dir/disk_io/file_manager.cpp.o: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/disk_io/file_manager.cpp.o: /home/yousab/workspace/QuarkDB/disk_io/file_manager.cpp
+CMakeFiles/app.dir/disk_io/file_manager.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/disk_io/file_manager.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/disk_io/file_manager.cpp.o -MF CMakeFiles/app.dir/disk_io/file_manager.cpp.o.d -o CMakeFiles/app.dir/disk_io/file_manager.cpp.o -c /home/yousab/workspace/QuarkDB/disk_io/file_manager.cpp
+
+CMakeFiles/app.dir/disk_io/file_manager.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/disk_io/file_manager.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/disk_io/file_manager.cpp > CMakeFiles/app.dir/disk_io/file_manager.cpp.i
+
+CMakeFiles/app.dir/disk_io/file_manager.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/disk_io/file_manager.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/disk_io/file_manager.cpp -o CMakeFiles/app.dir/disk_io/file_manager.cpp.s
 
 CMakeFiles/app.dir/execution/executor.cpp.o: CMakeFiles/app.dir/flags.make
-CMakeFiles/app.dir/execution/executor.cpp.o: /home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp
+CMakeFiles/app.dir/execution/executor.cpp.o: /home/yousab/workspace/QuarkDB/execution/executor.cpp
 CMakeFiles/app.dir/execution/executor.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/app.dir/execution/executor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/execution/executor.cpp.o -MF CMakeFiles/app.dir/execution/executor.cpp.o.d -o CMakeFiles/app.dir/execution/executor.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/execution/executor.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/execution/executor.cpp.o -MF CMakeFiles/app.dir/execution/executor.cpp.o.d -o CMakeFiles/app.dir/execution/executor.cpp.o -c /home/yousab/workspace/QuarkDB/execution/executor.cpp
 
 CMakeFiles/app.dir/execution/executor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/execution/executor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp > CMakeFiles/app.dir/execution/executor.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/execution/executor.cpp > CMakeFiles/app.dir/execution/executor.cpp.i
 
 CMakeFiles/app.dir/execution/executor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/execution/executor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/Mini-DB-Engine/execution/executor.cpp -o CMakeFiles/app.dir/execution/executor.cpp.s
-
-CMakeFiles/app.dir/disk_io/disk_io.cpp.o: CMakeFiles/app.dir/flags.make
-CMakeFiles/app.dir/disk_io/disk_io.cpp.o: /home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp
-CMakeFiles/app.dir/disk_io/disk_io.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/app.dir/disk_io/disk_io.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/disk_io/disk_io.cpp.o -MF CMakeFiles/app.dir/disk_io/disk_io.cpp.o.d -o CMakeFiles/app.dir/disk_io/disk_io.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp
-
-CMakeFiles/app.dir/disk_io/disk_io.cpp.i: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/disk_io/disk_io.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp > CMakeFiles/app.dir/disk_io/disk_io.cpp.i
-
-CMakeFiles/app.dir/disk_io/disk_io.cpp.s: cmake_force
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/disk_io/disk_io.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/Mini-DB-Engine/disk_io/disk_io.cpp -o CMakeFiles/app.dir/disk_io/disk_io.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/execution/executor.cpp -o CMakeFiles/app.dir/execution/executor.cpp.s
 
 CMakeFiles/app.dir/parsing/parser.cpp.o: CMakeFiles/app.dir/flags.make
-CMakeFiles/app.dir/parsing/parser.cpp.o: /home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp
+CMakeFiles/app.dir/parsing/parser.cpp.o: /home/yousab/workspace/QuarkDB/parsing/parser.cpp
 CMakeFiles/app.dir/parsing/parser.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/app.dir/parsing/parser.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/parsing/parser.cpp.o -MF CMakeFiles/app.dir/parsing/parser.cpp.o.d -o CMakeFiles/app.dir/parsing/parser.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/app.dir/parsing/parser.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/parsing/parser.cpp.o -MF CMakeFiles/app.dir/parsing/parser.cpp.o.d -o CMakeFiles/app.dir/parsing/parser.cpp.o -c /home/yousab/workspace/QuarkDB/parsing/parser.cpp
 
 CMakeFiles/app.dir/parsing/parser.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/parsing/parser.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp > CMakeFiles/app.dir/parsing/parser.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/parsing/parser.cpp > CMakeFiles/app.dir/parsing/parser.cpp.i
 
 CMakeFiles/app.dir/parsing/parser.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/parsing/parser.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/Mini-DB-Engine/parsing/parser.cpp -o CMakeFiles/app.dir/parsing/parser.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/parsing/parser.cpp -o CMakeFiles/app.dir/parsing/parser.cpp.s
+
+CMakeFiles/app.dir/parsing/tokenizer.cpp.o: CMakeFiles/app.dir/flags.make
+CMakeFiles/app.dir/parsing/tokenizer.cpp.o: /home/yousab/workspace/QuarkDB/parsing/tokenizer.cpp
+CMakeFiles/app.dir/parsing/tokenizer.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/app.dir/parsing/tokenizer.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/parsing/tokenizer.cpp.o -MF CMakeFiles/app.dir/parsing/tokenizer.cpp.o.d -o CMakeFiles/app.dir/parsing/tokenizer.cpp.o -c /home/yousab/workspace/QuarkDB/parsing/tokenizer.cpp
+
+CMakeFiles/app.dir/parsing/tokenizer.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/parsing/tokenizer.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/parsing/tokenizer.cpp > CMakeFiles/app.dir/parsing/tokenizer.cpp.i
+
+CMakeFiles/app.dir/parsing/tokenizer.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/parsing/tokenizer.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/parsing/tokenizer.cpp -o CMakeFiles/app.dir/parsing/tokenizer.cpp.s
 
 CMakeFiles/app.dir/ui/ui.cpp.o: CMakeFiles/app.dir/flags.make
-CMakeFiles/app.dir/ui/ui.cpp.o: /home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp
+CMakeFiles/app.dir/ui/ui.cpp.o: /home/yousab/workspace/QuarkDB/ui/ui.cpp
 CMakeFiles/app.dir/ui/ui.cpp.o: CMakeFiles/app.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/app.dir/ui/ui.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/ui/ui.cpp.o -MF CMakeFiles/app.dir/ui/ui.cpp.o.d -o CMakeFiles/app.dir/ui/ui.cpp.o -c /home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/app.dir/ui/ui.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/app.dir/ui/ui.cpp.o -MF CMakeFiles/app.dir/ui/ui.cpp.o.d -o CMakeFiles/app.dir/ui/ui.cpp.o -c /home/yousab/workspace/QuarkDB/ui/ui.cpp
 
 CMakeFiles/app.dir/ui/ui.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/app.dir/ui/ui.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp > CMakeFiles/app.dir/ui/ui.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/yousab/workspace/QuarkDB/ui/ui.cpp > CMakeFiles/app.dir/ui/ui.cpp.i
 
 CMakeFiles/app.dir/ui/ui.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/app.dir/ui/ui.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/Mini-DB-Engine/ui/ui.cpp -o CMakeFiles/app.dir/ui/ui.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/yousab/workspace/QuarkDB/ui/ui.cpp -o CMakeFiles/app.dir/ui/ui.cpp.s
 
 # Object files for target app
 app_OBJECTS = \
 "CMakeFiles/app.dir/main.cpp.o" \
+"CMakeFiles/app.dir/disk_io/disk_manager.cpp.o" \
+"CMakeFiles/app.dir/disk_io/Page.cpp.o" \
+"CMakeFiles/app.dir/disk_io/file_manager.cpp.o" \
 "CMakeFiles/app.dir/execution/executor.cpp.o" \
-"CMakeFiles/app.dir/disk_io/disk_io.cpp.o" \
 "CMakeFiles/app.dir/parsing/parser.cpp.o" \
+"CMakeFiles/app.dir/parsing/tokenizer.cpp.o" \
 "CMakeFiles/app.dir/ui/ui.cpp.o"
 
 # External object files for target app
 app_EXTERNAL_OBJECTS =
 
 app: CMakeFiles/app.dir/main.cpp.o
+app: CMakeFiles/app.dir/disk_io/disk_manager.cpp.o
+app: CMakeFiles/app.dir/disk_io/Page.cpp.o
+app: CMakeFiles/app.dir/disk_io/file_manager.cpp.o
 app: CMakeFiles/app.dir/execution/executor.cpp.o
-app: CMakeFiles/app.dir/disk_io/disk_io.cpp.o
 app: CMakeFiles/app.dir/parsing/parser.cpp.o
+app: CMakeFiles/app.dir/parsing/tokenizer.cpp.o
 app: CMakeFiles/app.dir/ui/ui.cpp.o
 app: CMakeFiles/app.dir/build.make
 app: CMakeFiles/app.dir/compiler_depend.ts
 app: CMakeFiles/app.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable app"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/yousab/workspace/QuarkDB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable app"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/app.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -173,6 +221,6 @@ CMakeFiles/app.dir/clean:
 .PHONY : CMakeFiles/app.dir/clean
 
 CMakeFiles/app.dir/depend:
-	cd /home/yousab/workspace/Mini-DB-Engine/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/yousab/workspace/Mini-DB-Engine /home/yousab/workspace/Mini-DB-Engine /home/yousab/workspace/Mini-DB-Engine/build /home/yousab/workspace/Mini-DB-Engine/build /home/yousab/workspace/Mini-DB-Engine/build/CMakeFiles/app.dir/DependInfo.cmake "--color=$(COLOR)" app
+	cd /home/yousab/workspace/QuarkDB/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/yousab/workspace/QuarkDB /home/yousab/workspace/QuarkDB /home/yousab/workspace/QuarkDB/build /home/yousab/workspace/QuarkDB/build /home/yousab/workspace/QuarkDB/build/CMakeFiles/app.dir/DependInfo.cmake "--color=$(COLOR)" app
 .PHONY : CMakeFiles/app.dir/depend
 

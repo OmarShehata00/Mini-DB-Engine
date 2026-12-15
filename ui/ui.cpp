@@ -9,6 +9,7 @@
 // =============================================
 
 // Returns `text` with spaces added on the right until it is `width`
+//
 // characters long. Text that is already long enough is returned unchanged.
 static std::string padRight(const std::string &text, size_t width) {
   std::string paddedText = text;
@@ -74,6 +75,25 @@ static std::string removeLeadingSpaces(const std::string &text) {
   // Copy the text starting at the first real character through the end.
   return text.substr(firstRealCharacter);
 }
+
+std::string cellToString(const TableCell &cell) {
+
+  switch (cell.type) {
+
+  case DataType::TEXT:
+    return cell.textValue;
+
+  case DataType::INT:
+    return std::to_string(cell.intValue);
+
+  case DataType::FLOAT:
+    return std::to_string(cell.floatValue);
+
+  default:
+    return "";
+  };
+}
+
 // =============================================
 // UIManager implementation
 // =============================================
@@ -89,9 +109,9 @@ std::string UIManager::getQueryString() {
     // The first line gets the main prompt; later lines get the continuation
     // prompt, which shows that the statement is still unfinished.
     if (statement.empty()) {
-      std::cout << "sql> ";
+      std::cout << "QuarkDB> ";
     } else {
-      std::cout << "...> ";
+      std::cout << ".......> ";
     }
     // Flush so the prompt appears before the program waits for input.
     std::cout << std::flush;
