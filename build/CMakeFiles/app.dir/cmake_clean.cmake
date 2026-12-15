@@ -16,6 +16,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/app.dir/parsing/tokenizer.cpp.o.d"
   "CMakeFiles/app.dir/ui/ui.cpp.o"
   "CMakeFiles/app.dir/ui/ui.cpp.o.d"
+  "CMakeFiles/app.dir/utils/utils.cpp.o"
+  "CMakeFiles/app.dir/utils/utils.cpp.o.d"
   "app"
   "app.pdb"
 )

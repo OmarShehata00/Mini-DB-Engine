@@ -10,6 +10,7 @@ app: \
   CMakeFiles/app.dir/parsing/parser.cpp.o \
   CMakeFiles/app.dir/parsing/tokenizer.cpp.o \
   CMakeFiles/app.dir/ui/ui.cpp.o \
+  CMakeFiles/app.dir/utils/utils.cpp.o \
   /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
   /usr/lib/gcc/x86_64-redhat-linux/16/../../../../lib64/libm.so \
@@ -66,6 +67,8 @@ CMakeFiles/app.dir/parsing/parser.cpp.o:
 CMakeFiles/app.dir/parsing/tokenizer.cpp.o:
 
 CMakeFiles/app.dir/ui/ui.cpp.o:
+
+CMakeFiles/app.dir/utils/utils.cpp.o:
 
 /usr/lib/gcc/x86_64-redhat-linux/16/libstdc++.so:
 

@@ -16,6 +16,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/yousab/workspace/QuarkDB/parsing/parser.cpp" "CMakeFiles/app.dir/parsing/parser.cpp.o" "gcc" "CMakeFiles/app.dir/parsing/parser.cpp.o.d"
   "/home/yousab/workspace/QuarkDB/parsing/tokenizer.cpp" "CMakeFiles/app.dir/parsing/tokenizer.cpp.o" "gcc" "CMakeFiles/app.dir/parsing/tokenizer.cpp.o.d"
   "/home/yousab/workspace/QuarkDB/ui/ui.cpp" "CMakeFiles/app.dir/ui/ui.cpp.o" "gcc" "CMakeFiles/app.dir/ui/ui.cpp.o.d"
+  "/home/yousab/workspace/QuarkDB/utils/utils.cpp" "CMakeFiles/app.dir/utils/utils.cpp.o" "gcc" "CMakeFiles/app.dir/utils/utils.cpp.o.d"
   "" "app" "gcc" "CMakeFiles/app.dir/link.d"
   )
 

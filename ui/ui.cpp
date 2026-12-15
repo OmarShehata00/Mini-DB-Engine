@@ -131,9 +131,9 @@ std::string UIManager::getQueryString() {
 
 // Prints a table as aligned columns with a header row and a row count.
 void UIManager::displayTable(const Table &result) {
+  Utils Utils;
   // Step 1: convert every cell to text once, so the same text is used both
   // for measuring the column widths and for printing.
-  Utils Utils;
   std::vector<std::vector<std::string>> rowTexts;
   for (const TableRow &row : result.rows) {
     std::vector<std::string> cellTexts;

@@ -46,5 +46,11 @@
   "command": "/usr/bin/c++  -I/home/yousab/workspace/QuarkDB/disk_io/includes -I/home/yousab/workspace/QuarkDB/execution/includes -I/home/yousab/workspace/QuarkDB/parsing/includes -I/home/yousab/workspace/QuarkDB/ui/includes -I/home/yousab/workspace/QuarkDB/shared -std=gnu++17 -o CMakeFiles/app.dir/ui/ui.cpp.o -c /home/yousab/workspace/QuarkDB/ui/ui.cpp",
   "file": "/home/yousab/workspace/QuarkDB/ui/ui.cpp",
   "output": "CMakeFiles/app.dir/ui/ui.cpp.o"
+},
+{
+  "directory": "/home/yousab/workspace/QuarkDB/build",
+  "command": "/usr/bin/c++  -I/home/yousab/workspace/QuarkDB/disk_io/includes -I/home/yousab/workspace/QuarkDB/execution/includes -I/home/yousab/workspace/QuarkDB/parsing/includes -I/home/yousab/workspace/QuarkDB/ui/includes -I/home/yousab/workspace/QuarkDB/shared -std=gnu++17 -o CMakeFiles/app.dir/utils/utils.cpp.o -c /home/yousab/workspace/QuarkDB/utils/utils.cpp",
+  "file": "/home/yousab/workspace/QuarkDB/utils/utils.cpp",
+  "output": "CMakeFiles/app.dir/utils/utils.cpp.o"
 }
 ]

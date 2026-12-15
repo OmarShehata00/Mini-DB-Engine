@@ -25,4 +25,5 @@ add_executable(app
     parsing/parser.cpp
     parsing/tokenizer.cpp
     ui/ui.cpp
+    utils/utils.cpp
 )
