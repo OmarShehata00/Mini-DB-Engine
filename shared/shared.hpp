@@ -144,7 +144,7 @@ public:
   // and saves it back for INSERT, UPDATE, and DELETE. Non-SELECT queries
   // return an empty Table. Coerces INT literals into FLOAT columns
   // where needed.
-  Table executeQuery(const Query &query, DiskManager &disk);
+  void executeQuery(const Query &query, DiskManager &disk);
 
 private:
   // Returns the rows matching `condition`, keeping only `columns`
