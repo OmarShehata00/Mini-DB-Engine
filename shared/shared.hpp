@@ -28,20 +28,18 @@ struct TableCell {
   TableCell(double v) : type(DataType::FLOAT), floatValue(v) {}
 };
 
-class Utils
-{
+class Utils {
+public:
+  // Converts a cell to display/storage text. Implemented once in shared.cpp
+  // so the UI and disk layers format values identically.
+  std::string cellToString(const TableCell &cell);
 
-// Converts a cell to display/storage text. Implemented once in shared.cpp
-// so the UI and disk layers format values identically.
-std::string cellToString(const TableCell &cell);
-
-// Three-way comparison: negative if a < b, zero if equal, positive if a > b.
-// INT and FLOAT are compared numerically; TEXT is compared lexicographically.
-// When one side is TEXT and the other numeric, both are compared as text
-// (via cellToString), so the result is always defined.
-int compareCells(const TableCell &a, const TableCell &b);
-
-}
+  // Three-way comparison: negative if a < b, zero if equal, positive if a > b.
+  // INT and FLOAT are compared numerically; TEXT is compared lexicographically.
+  // When one side is TEXT and the other numeric, both are compared as text
+  // (via cellToString), so the result is always defined.
+  int compareCells(const TableCell &a, const TableCell &b);
+};
 // Schema entry describing one column.
 struct Column {
   std::string name;

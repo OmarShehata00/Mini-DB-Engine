@@ -3,7 +3,6 @@
 #include <vector>
 
 #include "shared.hpp"
-
 // =============================================
 // Helper functions (private to this file)
 // =============================================
@@ -76,24 +75,6 @@ static std::string removeLeadingSpaces(const std::string &text) {
   return text.substr(firstRealCharacter);
 }
 
-std::string cellToString(const TableCell &cell) {
-
-  switch (cell.type) {
-
-  case DataType::TEXT:
-    return cell.textValue;
-
-  case DataType::INT:
-    return std::to_string(cell.intValue);
-
-  case DataType::FLOAT:
-    return std::to_string(cell.floatValue);
-
-  default:
-    return "";
-  };
-}
-
 // =============================================
 // UIManager implementation
 // =============================================
@@ -152,11 +133,12 @@ std::string UIManager::getQueryString() {
 void UIManager::displayTable(const Table &result) {
   // Step 1: convert every cell to text once, so the same text is used both
   // for measuring the column widths and for printing.
+  Utils Utils;
   std::vector<std::vector<std::string>> rowTexts;
   for (const TableRow &row : result.rows) {
     std::vector<std::string> cellTexts;
     for (const TableCell &cell : row.cells) {
-      cellTexts.push_back(cellToString(cell));
+      cellTexts.push_back(Utils.cellToString(cell));
     }
     rowTexts.push_back(cellTexts);
   }
