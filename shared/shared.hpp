@@ -133,13 +133,13 @@ public:
 };
 
 // ---------------- Executor team ----------------
-// Returns true if the row satisfies the condition. A condition with
-// present == false matches every row.
-bool rowMatches(const Table &table, const TableRow &row,
-                const Condition &condition);
 
 class Executor {
 public:
+  // Returns true if the row satisfies the condition. A condition with
+  // present == false matches every row.
+  bool rowMatches(const Table &table, const TableRow &row,
+                  const Condition &condition);
   // Dispatches on query.type. Loads the table via `disk`, applies the query,
   // and saves it back for INSERT, UPDATE, and DELETE. Non-SELECT queries
   // return an empty Table. Coerces INT literals into FLOAT columns
