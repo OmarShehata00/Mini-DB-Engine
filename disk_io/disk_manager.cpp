@@ -9,7 +9,7 @@
 namespace {
 
 // Name of the single file that stores the catalog and every table's pages.
-const std::string DATABASE_FILE_NAME = "database.GO10";
+const std::string DATABASE_FILE_NAME = "database.Quark";
 
 // Page 0 always holds the catalog, so its page number is a named constant.
 const int CATALOG_PAGE_NUMBER = 0;
